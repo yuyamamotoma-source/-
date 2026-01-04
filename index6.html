@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>2026年度 あゆな祭 公式ホームページ - 翠嵐</title>
+    <style>
+        /* --- 変数定義 (Dark/Light) --- */
+        :root {
+            /* デフォルトはダークモード (ユーザー要望の既存ベース) */
+            --bg: #101214;
+            --card: #111418;
+            --muted: #9aa4ad;
+            --text: #e6eef6;
+            --accent: #88d8b0;
+            /* 薄い緑 */
+            --accent-2: #88d8b0;
+            --border: rgba(255, 255, 255, 0.03);
+            --header-bg: rgba(16, 40, 30, 0.95);
+            --glass: rgba(255, 255, 255, 0.03);
+            --shadow: rgba(0, 0, 0, 0.2);
+            --maxw: 1100px;
+        }
+
+        /* ライトモード定義: [data-theme="light"] */
+        [data-theme="light"] {
+            --bg: #f4f7f6;
+            --card: #ffffff;
+            --muted: #667085;
+            --text: #1d2939;
+            --accent: #4db389;
+            /* 白背景で視認性良い少し濃い緑 */
+            --accent-2: #3d8f6d;
+            --border: #e0e6eb;
+            --header-bg: rgba(255, 255, 255, 0.9);
+            --glass: rgba(0, 0, 0, 0.03);
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            /* モバイルでのタップハイライトを無効化（独自スタイル適用のため） */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: var(--bg);
+            color: var(--text);
+            transition: background 0.3s, color 0.3s;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--accent)
+        }
+
+        .wrap {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 28px;
+        }
+
+        header.site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--header-bg);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid var(--accent);
+            transition: background 0.3s;
+        }
+
+        .site-header .wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: space-between;
+            padding: 12px 28px;
+            overflow-x: auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .logo h1 {
+            font-size: 18px;
+            margin: 0;
+            letter-spacing: 1px
+        }
+
+        nav {
+            display: flex;
+            gap: 14px;
+            flex-shrink: 0;
+            align-items: center;
+        }
+
+        nav a {
+            margin-left: 0;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            white-space: nowrap;
+            font-weight: 700;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* テーマ切り替えボタン */
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 12px;
+            /* タップ領域拡大 */
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            /* アイコン少し大きく */
+            touch-action: manipulation;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            margin-top: 18px;
+            background: linear-gradient(180deg, var(--glass), rgba(0, 0, 0, 0));
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 28px;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .hero .text h2 {
+            margin: 0;
+            font-size: clamp(18px, 2.1vw, 22px);
+            color: var(--accent);
+            letter-spacing: 1px
+        }
+
+        .hero .text h1 {
+            font-size: clamp(34px, 6vw, 56px);
+            margin: 8px 0;
+            line-height: 0.95;
+            letter-spacing: 0.6px
+        }
+
+        .hero .text p.lead {
+            margin: 12px 0;
+            color: var(--muted);
+            max-width: 60%
+        }
+
+        .slogan {
+            display: inline-block;
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 1.6rem;
+        }
+
+        .hero .aside {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .banner {
+            background: var(--accent);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-art {
+            width: 100%;
+            height: 220px;
+            border-radius: 8px;
+            background: var(--card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .hero-art svg {
+            width: 100%;
+            height: 100%
+        }
+
+        .hero-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- sections --- */
+        section {
+            margin: 34px 0;
+            padding: 20px;
+            background: transparent;
+            border-radius: 10px
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px var(--shadow);
+            color: var(--text);
+        }
+
+        .greetings {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+
+        .greet .person {
+            display: flex;
+            gap: 12px
+        }
+
+        .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--glass);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--muted);
+            border: 1px solid var(--border)
+        }
+
+        .map-wrap {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .map-schematic {
+            flex: 1;
+            min-width: 280px;
+            background: var(--glass);
+            padding: 12px;
+            border-radius: 8px
+        }
+
+        .timetable {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px
+        }
+
+        .tt-card {
+            padding: 12px;
+            border-radius: 8px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+        }
+
+        /* ユーティリティ: hiddenクラス (JSでの表示切り替え用) */
+        .hidden {
+            display: none !important;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .project-item {
+            padding: 12px;
+            border-radius: 8px;
+            background: var(--card);
+            border: 1px solid var(--border);
+        }
+
+        /* filters */
+        .controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            /* 領域さらに拡大 */
+            border-radius: 8px;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 14px;
+            touch-action: manipulation;
+            transition: background 0.2s, transform 0.1s;
+            user-select: none;
+            /* テキスト選択防止 */
+        }
+
+        .btn.primary {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+        }
+
+        /* スマホ向け: HoverのSticky問題を回避 */
+        @media (hover: hover) {
+            .btn:hover {
+                background: var(--glass);
+            }
+        }
+
+        /* スマホ向け: Active状態（押した瞬間）のフィードバック */
+        .btn:active,
+        .theme-toggle:active {
+            background: rgba(128, 128, 128, 0.2);
+            transform: scale(0.98);
+        }
+
+        /* info accordion */
+        .accordion {
+            display: grid;
+            gap: 8px
+        }
+
+        .acc-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 8px;
+            background: var(--glass);
+            touch-action: manipulation;
+        }
+
+        .acc-body {
+            padding: 12px;
+            border-radius: 8px;
+            background: var(--glass);
+            margin-top: 4px;
+        }
+
+        footer {
+            padding: 24px;
+            border-top: 1px solid var(--border);
+            margin-top: 24px;
+            color: var(--muted);
+        }
+
+        /* responsive */
+        @media (max-width:900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 20px
+            }
+
+            .greetings {
+                grid-template-columns: 1fr;
+                gap: 10px
+            }
+        }
+
+        @media (max-width:520px) {
+            .hero .text h1 {
+                font-size: 30px
+            }
+
+            .hero-art {
+                height: 160px
+            }
+
+            .site-header .wrap {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            nav {
+                margin-top: 10px;
+                overflow-x: auto;
+                padding-bottom: 8px;
+            }
+
+            .controls {
+                gap: 8px;
+                justify-content: flex-start;
+                margin-top: 8px;
+                width: 100%;
+            }
+
+            /* ボタンは大きく押しやすく */
+            .btn {
+                flex: 1 1 auto;
+                text-align: center;
+                min-height: 44px;
+                /* Apple Human Interface Guidelines推奨サイズ */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        /* アクティブになっているフィルタボタンを強調するスタイル（任意） */
+        .btn.active-filter {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--glass);
+        }
+    </style>
+</head>
+
+<body data-theme="light">
+    <header class="site-header">
+        <div class="wrap">
+            <div class="logo">
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden>
+                    <rect width="24" height="24" rx="4" fill="#0b0b0b" stroke="rgba(255,255,255,0.04)" />
+                    <path d="M4 16 L20 8" stroke="var(--accent)" stroke-opacity="1" stroke-width="2" />
+                </svg>
+                <h1>あゆな祭 2026</h1>
+            </div>
+            <nav aria-label="main navigation">
+                <a href="#top">トップ</a>
+                <a href="#greetings">あいさつ</a>
+                <a href="#map">マップ</a>
+                <a href="#timetable">タイムテーブル</a>
+                <a href="#poster_section">ポスター</a>
+                <a href="#info">注意事項</a>
+                <a href="#blog">イベントブログ</a>
+                <a href="#jr">中学生へ</a>
+
+                <!-- ID付与, type=button追加 -->
+                <button id="themeToggle" class="theme-toggle" type="button" aria-label="テーマ切り替え">
+                    ☀/🌙
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <!-- 終了バナー -->
+        <div id="finishBanner" class="card"
+            style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+            <div style="display:flex;gap:12px;align-items:center">
+                <strong style="font-size:16px;color:var(--accent)">お知らせ</strong>
+                <div>2026年度 あゆな祭は終了しました！</div>
+            </div>
+            <div>
+                <button id="bannerToggle" class="btn" type="button">非表示にする</button>
+            </div>
+        </div>
+
+        <!-- HERO -->
+        <section class="hero" id="top">
+            <div class="text">
+                <h2>2026年度 あゆな祭</h2>
+                <h1><span class="slogan">翠嵐</span></h1>
+                <p class="lead">みんなで作る、見せる、楽しいあゆな祭。ステージ、展示、屋台、ワークショップ。来場者のみなさんに安全で楽しい時間を。</p>
+            </div>
+            <aside class="aside">
+                <div class="banner">開催日: 2026.5.7 - 8</div>
+                <div id="poster_section" class="hero-art card" style="padding:0; border:none;">
+                    <img src="assets/hero-poster.png" alt="2026年度 あゆな祭 ポスター"
+                        style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
+                </div>
+            </aside>
+        </section>
+
+        <!-- あいさつ -->
+        <section id="greetings" class="card">
+            <div class="section-head">
+                <h3>あいさつ</h3>
+                <div class="controls">
+                    <button class="btn" type="button">学校長</button>
+                    <button class="btn" type="button">実行委員長</button>
+                </div>
+            </div>
+            <div class="greetings">
+                <!-- コンテンツ省略なし -->
+                <div class="greet card">
+                    <div class="person">
+                        <div class="avatar">校</div>
+                        <div>
+                            <strong>校長</strong>
+                            <p style="color:var(--muted);margin-top:6px">今年度も生徒たちが創意工夫を凝らし、来場の皆様に楽しんでいただくことを願っています。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="greet card">
+                    <div class="person">
+                        <div class="avatar">実</div>
+                        <div>
+                            <strong>実行委員長</strong>
+                            <p style="color:var(--muted);margin-top:6px">全員でつくる祭。安全第一で、最高の２日間にします！</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="greet card">
+                    <div class="person">
+                        <div class="avatar">広</div>
+                        <div>
+                            <strong>広報担当</strong>
+                            <p style="color:var(--muted);margin-top:6px">ステージ情報や最新の注意事項はここで確認してください。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 校内マップ -->
+        <section id="map" class="card">
+            <div class="section-head">
+                <h3>校内マップ</h3><small style="color:var(--muted)">A棟、B棟、特別棟、体育館、あゆな会館を示す簡易図</small>
+            </div>
+            <div class="map-wrap">
+                <div class="map-schematic">
+                    <img src="assets/map.svg" alt="校内マップ" width="100%" style="display:block; border-radius:8px;">
+                </div>
+
+                <div style="flex-basis:320px">
+                    <div class="card">
+                        <h4>アクセス</h4>
+                        <p style="color:var(--muted)">最寄り駅から徒歩10分。校門は正面と側門の2箇所です。会場内ではスタッフの指示に従ってください。</p>
+                        <h5 style="margin-top:8px">主要施設</h5>
+                        <ul style="color:var(--muted);padding-left:18px;margin-top:6px">
+                            <li>A棟：1～3年生の1～5組</li>
+                            <li>B棟：1～3年生の6～8組</li>
+                            <li>体育館：ダンス・スポーツ企画</li>
+                            <li>あゆな会館：案内・救護</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- タイムテーブル -->
+        <section id="timetable" class="card">
+            <div class="section-head">
+                <h3>タイムテーブル</h3>
+                <div class="controls">
+                    <!-- class-based JS対応のため属性変更 -->
+                    <button class="btn filter-tt" type="button" data-val="all">All</button>
+                    <button class="btn filter-tt" type="button" data-val="1">1日目(5/7)</button>
+                    <button class="btn filter-tt" type="button" data-val="2">2日目(5/8)</button>
+                </div>
+            </div>
+            <div class="timetable" id="timetableGrid">
+                <div class="tt-card card" data-day="1">
+                    <strong>10:00 - オープニング（ステージ）</strong>
+                    <div style="color:var(--muted);margin-top:8px">入場式、実行委員挨拶</div>
+                </div>
+                <div class="tt-card card" data-day="1">
+                    <strong>11:00 - 吹奏楽部</strong>
+                    <div style="color:var(--muted);margin-top:8px">演奏：第1体育館ステージ</div>
+                </div>
+                <div class="tt-card card" data-day="2">
+                    <strong>13:00 - クラス演劇（2-10）</strong>
+                    <div style="color:var(--muted);margin-top:8px">視聴覚室</div>
+                </div>
+                <div class="tt-card card" data-day="2">
+                    <strong>14:00 - ダンスコンテスト</strong>
+                    <div style="color:var(--muted);margin-top:8px">第1体育館ステージ</div>
+                </div>
+                <div class="tt-card card" data-day="2">
+                    <strong>15:00 - 閉会式</strong>
+                    <div style="color:var(--muted);margin-top:8px">表彰・告知</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 企画紹介 -->
+        <section id="projects" class="card">
+            <div class="section-head">
+                <h3>企画紹介</h3>
+                <div class="controls">
+                    <!-- class-based JS対応 -->
+                    <button class="btn filter-pj" type="button" data-val="all">All</button>
+                    <button class="btn filter-pj" type="button" data-val="class">クラス</button>
+                    <button class="btn filter-pj" type="button" data-val="club">部活動</button>
+                </div>
+            </div>
+            <div class="projects" id="projectGrid">
+                <!-- クラス企画 (1-1 to 3-8) -->
+                <!-- 1年 -->
+                <div class="project-item" data-type="class"><strong>1-1</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>1-2</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>1-3</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>1-4</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>1-5</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>1-6</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>1-7</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>1-8</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <!-- 2年 -->
+                <div class="project-item" data-type="class"><strong>2-1</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>2-2</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>2-3</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>2-4</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>2-5</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>2-6</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>2-7</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>2-8</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <!-- 3年 -->
+                <div class="project-item" data-type="class"><strong>3-1</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>3-2</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>3-3</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>3-4</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>3-5</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>3-6</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>3-7</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+                <div class="project-item" data-type="class"><strong>3-8</strong>
+                    <div style="color:var(--muted)">企画展示・模擬店</div>
+                </div>
+
+                <!-- 部活動 -->
+                <div class="project-item" data-type="club"><strong>男子バスケ部</strong>
+                    <div style="color:var(--muted)">招待試合・体験</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>女子バスケ部</strong>
+                    <div style="color:var(--muted)">招待試合・体験</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>バドミントン部</strong>
+                    <div style="color:var(--muted)">招待試合・体験</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>剣道部</strong>
+                    <div style="color:var(--muted)">演武披露</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>卓球部</strong>
+                    <div style="color:var(--muted)">招待試合・体験</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>少林寺拳法部</strong>
+                    <div style="color:var(--muted)">演武披露</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>弓道部</strong>
+                    <div style="color:var(--muted)">演武・体験</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>ハンドボール部</strong>
+                    <div style="color:var(--muted)">招待試合</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>陸上部</strong>
+                    <div style="color:var(--muted)">活動展示</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>バレー部</strong>
+                    <div style="color:var(--muted)">招待試合</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>硬式野球部</strong>
+                    <div style="color:var(--muted)">招待試合</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>水泳/水球部</strong>
+                    <div style="color:var(--muted)">公開練習</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>ソフトテニス部</strong>
+                    <div style="color:var(--muted)">招待試合</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>硬式テニス部</strong>
+                    <div style="color:var(--muted)">招待試合</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>男子サッカー部</strong>
+                    <div style="color:var(--muted)">招待試合</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>女子サッカー部</strong>
+                    <div style="color:var(--muted)">招待試合</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>箏曲部</strong>
+                    <div style="color:var(--muted)">演奏発表</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>写真部</strong>
+                    <div style="color:var(--muted)">写真展</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>書道部</strong>
+                    <div style="color:var(--muted)">書道パフォーマンス</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>美術部</strong>
+                    <div style="color:var(--muted)">作品展示</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>吹奏楽部</strong>
+                    <div style="color:var(--muted)">演奏発表</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>演劇部</strong>
+                    <div style="color:var(--muted)">公演</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>合唱部</strong>
+                    <div style="color:var(--muted)">コンサート</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>茶道部</strong>
+                    <div style="color:var(--muted)">お茶会</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>漫画研究部</strong>
+                    <div style="color:var(--muted)">会誌販売・展示</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>地学部</strong>
+                    <div style="color:var(--muted)">展示・体験</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>創作舞踊部</strong>
+                    <div style="color:var(--muted)">ダンスパフォーマンス</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>国際交流部</strong>
+                    <div style="color:var(--muted)">展示</div>
+                </div>
+                <div class="project-item" data-type="club"><strong>文芸部</strong>
+                    <div style="color:var(--muted)">会誌販売</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- インフォメーション -->
+        <section id="info" class="card">
+            <div class="section-head">
+                <h3>インフォメーション</h3>
+                <div style="color:var(--muted)">入場・撮影・食事・決済・忘れ物</div>
+            </div>
+            <div class="accordion">
+                <!-- tabindex追加でアクセシビリティ向上 -->
+                <div class="card acc">
+                    <div class="acc-head" tabindex="0">
+                        <div><strong>入場について</strong></div>
+                        <div style="color:var(--muted)">入場受付は正門・南門</div>
+                    </div>
+                    <div class="acc-body hidden">
+                        <p style="color:var(--muted)">入場は当日券および事前申込の列に分かれます。混雑時は入場制限を行う場合があります。</p>
+                    </div>
+                </div>
+
+                <div class="card acc">
+                    <div class="acc-head" tabindex="0">
+                        <div><strong>撮影ルール</strong></div>
+                        <div style="color:var(--muted)">許可のある場所のみ可</div>
+                    </div>
+                    <div class="acc-body hidden">
+                        <p style="color:var(--muted)">展示物や演目には撮影制限がある場合があります。係員の指示に従ってください。</p>
+                    </div>
+                </div>
+
+                <div class="card acc">
+                    <div class="acc-head" tabindex="0">
+                        <div><strong>決済方法</strong></div>
+                        <div style="color:var(--muted)">現金・交通系IC等</div>
+                    </div>
+                    <div class="acc-body hidden">
+                        <p style="color:var(--muted)">屋台等は現金払いが基本ですが、一部電子決済対応予定（詳細は当日案内）。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- イベントブログ -->
+        <section id="blog" class="card">
+            <div class="section-head">
+                <h3>イベントブログ</h3>
+                <div style="color:var(--muted)">あゆな祭の記録</div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+                <a class="card blog-link"
+                    style="flex:1;min-width:240px;text-decoration:none;color:inherit;border-left:4px solid var(--accent)"
+                    href="#prep">
+                    <strong>準備の様子</strong>
+                    <div style="color:var(--muted);margin-top:6px">開催までのメイキング</div>
+                </a>
+                <a class="card blog-link"
+                    style="flex:1;min-width:240px;text-decoration:none;color:inherit;border-left:4px solid var(--accent-2)"
+                    href="#day">
+                    <strong>当日の様子</strong>
+                    <div style="color:var(--muted);margin-top:6px">当日のフォトギャラリー</div>
+                </a>
+            </div>
+        </section>
+
+        <!-- 中学生に向けて -->
+        <section id="jr" class="card">
+            <div class="section-head">
+                <h3>中学生に向けて</h3>
+                <div style="color:var(--muted)">受験生・保護者の方へ</div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr; gap:12px">
+                <a class="card"
+                    style="text-decoration:none; display:flex; justify-content:space-between; align-items:center;"
+                    href="https://www.tsuchiura2-h.ibk.ed.jp/1e3945527175ad0435f17fac7c159a68" target="_blank"
+                    rel="noopener">
+                    <div style="display:flex; flex-direction:column;">
+                        <strong style="color:var(--text)">学校説明会 / 入試情報</strong>
+                        <span style="font-size:14px; color:var(--muted); margin-top:4px;">土浦第二高等学校 公式サイトへ移動します</span>
+                    </div>
+                    <div style="color:var(--accent)">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <footer class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+                <div>
+                    <strong>あゆな祭 2026</strong>
+                    <div style="color:var(--muted);margin-top:6px">お問い合わせ: https://www.tsuchiura2-h.ibk.ed.jp/</div>
+                </div>
+                <div style="color:var(--muted)">© 2026 土浦第二高等学校</div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- 1. Theme Toggle ---
+            const themeBtn = document.getElementById('themeToggle');
+            if (themeBtn) {
+                themeBtn.addEventListener('click', (e) => {
+                    e.preventDefault(); // フォーカス飛び防止など
+                    const body = document.body;
+                    const cleanTheme = body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                    body.setAttribute('data-theme', cleanTheme);
+                });
+            }
+
+            // --- 2. Banner Toggle ---
+            const bannerBtn = document.getElementById('bannerToggle');
+            const banner = document.getElementById('finishBanner');
+            if (bannerBtn && banner) {
+                bannerBtn.addEventListener('click', () => {
+                    banner.classList.toggle('hidden');
+                    // または style.display非推奨 だが互換性のため
+                    if (!banner.classList.contains('hidden')) {
+                        banner.style.display = 'flex'; // flex指定が必要な場合
+                    } else {
+                        banner.style.display = 'none';
+                    }
+                });
+            }
+
+            // --- 3. Accordion ---
+            const accHeads = document.querySelectorAll('.acc-head');
+            accHeads.forEach(head => {
+                const handler = (e) => {
+                    // Enter/Space key or Click
+                    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+                    e.preventDefault();
+
+                    const body = head.nextElementSibling;
+                    if (body) {
+                        body.classList.toggle('hidden');
+                        // スムーズな表示切り替えのためにstyleプロパティはクリアする方が良いが、
+                        // ここでは既存ロジックに合わせる
+                        body.style.display = body.classList.contains('hidden') ? 'none' : 'block';
+                    }
+                };
+
+                head.addEventListener('click', handler);
+                head.addEventListener('keydown', handler);
+            });
+
+            // --- 4. Project Filter ---
+            const pjBtns = document.querySelectorAll('.filter-pj');
+            const pjItems = document.querySelectorAll('#projectGrid .project-item');
+
+            pjBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const type = btn.getAttribute('data-val');
+
+                    // visual feedback (active class)
+                    pjBtns.forEach(b => b.classList.remove('active-filter'));
+                    btn.classList.add('active-filter');
+
+                    pjItems.forEach(it => {
+                        const itType = it.getAttribute('data-type');
+                        if (type === 'all' || itType === type) {
+                            it.classList.remove('hidden');
+                            it.style.display = 'block'; // Grid itemとしての復帰
+                        } else {
+                            it.classList.add('hidden');
+                            it.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // --- 5. Timetable Filter ---
+            const ttBtns = document.querySelectorAll('.filter-tt');
+            const ttItems = document.querySelectorAll('#timetableGrid .tt-card');
+
+            ttBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const day = btn.getAttribute('data-val');
+
+                    ttBtns.forEach(b => b.classList.remove('active-filter'));
+                    btn.classList.add('active-filter');
+
+                    ttItems.forEach(it => {
+                        const itDay = it.getAttribute('data-day');
+                        if (day === 'all' || itDay === day) {
+                            it.classList.remove('hidden');
+                            it.style.display = 'block';
+                        } else {
+                            it.classList.add('hidden');
+                            it.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // --- 6. Blog Links (Alert) ---
+            const blogLinks = document.querySelectorAll('.blog-link');
+            blogLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    // e.preventDefault(); // リンク移動を止める場合は有効化
+                    alert('ブログページへ移動します（デモ）');
+                });
+            });
+
+        });
+    </script>
+</body>
+
+</html>
